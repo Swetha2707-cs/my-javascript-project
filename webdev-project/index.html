@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Analyzer and Formatter</title>
+<link rel="stylesheet" href="./css/style.css"><link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+<header><h1>Text Analyzer and Formatter</h1><nav><button id="helpBtn">Shortcuts (Alt+H)</button> <a href="./pages/about.html">Formulas</a></nav></header>
+<main>
+<section aria-label="Input">
+  <div class="bar" id="toolbar"></div>
+  <input type="file" id="file" accept=".txt,.md,.csv" hidden>
+  <label for="editor" class="sr">Your text</label>
+  <textarea id="editor" placeholder="Type or paste text here, or press Sample text."></textarea>
+  <p id="msg" role="status">Files: .txt, .md or .csv up to 2 MB, read as UTF-8.</p>
+  <dl id="stats"></dl>
+  <fieldset><legend>Options</legend>
+    <label><input type="checkbox" id="ignoreCase" checked> Ignore case</label>
+    <label><input type="checkbox" id="ignoreNumbers"> Ignore numbers</label>
+    <label><input type="checkbox" id="useStop" checked> Hide stop words</label>
+    <label class="wide">Stop words (editable)<textarea id="stops" rows="3"></textarea></label>
+  </fieldset>
+</section>
+<section aria-label="Tools">
+  <div class="bar" id="tabs" role="tablist"></div>
+  <div class="panel" id="p-frequency"><h3>Top 50 words</h3><div id="freq"></div></div>
+  <div class="panel" id="p-ngrams" hidden><h3>Bigrams</h3><div id="bi"></div><h3>Trigrams</h3><div id="tri"></div></div>
+  <div class="panel" id="p-readability" hidden><div id="read"></div></div>
+  <div class="panel" id="p-format" hidden><p>Applies to the selected text, or to everything if nothing is selected.</p><h3>Case</h3><div class="bar" id="g-case"></div><h3>Cleaning</h3><div class="bar" id="g-clean"></div></div>
+  <div class="panel" id="p-find" hidden>
+    <label class="wide">Find<input id="find"></label>
+    <label class="wide">Replace with ($1 works in regex mode)<input id="repl"></label>
+    <label><input type="checkbox" id="regex"> Regex</label> <label><input type="checkbox" id="caseSens"> Match case</label>
+    <div class="bar" id="g-find"></div><p id="count" role="status"></p><div id="preview"></div>
+  </div>
+  <div class="panel" id="p-lines" hidden><div class="bar" id="g-lines"></div></div>
+  <div class="panel" id="p-export" hidden><div class="bar" id="g-export"></div></div>
+</section>
+</main>
+<dialog id="help"><h2>Keyboard shortcuts</h2><ul id="keys"></ul><form method="dialog"><button>Close</button></form></dialog>
+<div id="report"></div>
+<script src="./js/stopwords.js"></script><script src="./js/storage.js"></script><script src="./js/analyzer.js"></script>
+<script src="./js/format.js"></script><script src="./js/ui.js"></script><script src="./js/app.js"></script>
+</body>
+</html>
